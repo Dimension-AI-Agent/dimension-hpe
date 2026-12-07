@@ -14,6 +14,16 @@ async function loadPublicContent() {
   const items = materials.filter(item => item.status === '已核准' && typeof item.id === 'string' && typeof item.title === 'string').map(item => ({...item,title:brandText(item.title),summary:brandText(item.summary),body:brandText(item.body),tags:Array.isArray(item.tags)?item.tags.map(brandText):item.tags}));
   return {site, items, topics};
 }
+const caseVideoPosters = new Map([
+  ['assets/materials/53/c355d9044eb71ae40b81-1.mp4', 'assets/case-previews/material-53.jpg'],
+  ['assets/materials/60/3e54b4cd73df203fda9a-1.mp4', 'assets/case-previews/material-60.jpg'],
+  ['assets/materials/61/859678556451d7ae9761-2.mp4', 'assets/case-previews/material-61.jpg'],
+  ['assets/materials/62/1e4f96c5f3d736f33f43-2.mp4', 'assets/case-previews/material-62.jpg'],
+  ['assets/materials/63/29737a1ee39ffd4f0f3e-2.mp4', 'assets/case-previews/material-63.jpg'],
+  ['assets/materials/64/7817ee8625b2a9e1e1c0-2.mp4', 'assets/case-previews/material-64.jpg'],
+  ['assets/materials/65/425492caf4cc9aa3e8d7-2.mp4', 'assets/case-previews/material-65.jpg'],
+  ['assets/materials/66/7e531b71848fe6df3481-2.mp4', 'assets/case-previews/material-66.jpg'],
+]);
 function articleHref(id) { return `article.html?id=${encodeURIComponent(id)}`; }
 function publicUrl(value) {
   try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; } catch { return ''; }

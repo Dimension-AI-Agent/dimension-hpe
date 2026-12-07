@@ -23,26 +23,39 @@
 .site-c .reading-wrap:not(.has-outline){max-width:850px}.site-c .reading-wrap.has-outline{column-gap:54px;row-gap:28px}.site-c .reading-wrap.has-outline>.breadcrumb{grid-column:1/-1;margin-bottom:0}.site-c .reading-wrap.has-outline>.reading-outline{grid-column:1;grid-row:2}.site-c .reading-wrap.has-outline>.reading-article{grid-column:2;grid-row:2}.site-c .reading-wrap.has-outline>p:last-child{grid-column:2}
 .site-c .case-list article{grid-template-columns:1.35fr .65fr;gap:9%;padding:36px 0;border-color:#d3ceca}.site-c .case-list h2{font-size:30px;line-height:1.5;margin:10px 0 16px}.site-c .case-list h3{font-size:17px;color:#655b55}.site-c .case-list p{font-size:15px;color:#57514e;line-height:1.9}.site-c .case-list .product-label{font-size:12px;color:#92101c}.site-c .case-list article>div:last-child{align-self:center;padding-top:18px;border-top:1px solid #b8aba1}.site-c .case-list .action{margin-top:12px}
 @media(max-width:740px){.site-c .case-list article{grid-template-columns:1fr;gap:20px;padding:28px 0}.site-c .case-list h2{font-size:25px}.site-c .case-list p{font-size:14px}.site-c .case-list article>div:last-child{padding-top:16px}.site-c .case-list article>div:last-child>p{display:none}}
-/* Case media use original, uncropped frames; videos load only after a click. */
-/* Size article players from the poster or video so portrait clips keep their shape. */
+/* Use the dimensions of the poster or video for the preview and playback. */
 .site-c .article-body .article-media{width:100%;margin:28px 0}
 .site-c .article-body .article-media>img{display:block;width:100%;height:auto}
-.site-c .article-video-frame>video{display:block;width:auto;height:auto;max-width:100%;max-height:85vh;max-height:85svh;margin-inline:auto;object-fit:contain;background:#0d1320}
+.site-c .article-video-frame>video,
+.site-c .video-panel video,
+.site-c .case-player video,
+.site-c .case-play img {
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  max-height: 85svh;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #0d1320;
+}
 .site-c .article-body .article-media-error{margin:12px 0 0;font-size:14px;line-height:1.8}
 .site-c .case-list article:has(.case-preview){grid-template-columns:1.15fr .85fr;gap:6%;align-items:center}
 .site-c .case-list article>div.case-preview{padding:0;border:0;min-width:0}
-.site-c .case-play,.site-c .case-image{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:0;background:#0d1320;overflow:hidden}
-.site-c .case-play{cursor:pointer;font:inherit;color:#fff}
-.site-c .case-play img,.site-c .case-image img{width:100%;height:100%;object-fit:contain}
+.site-c .case-play,.site-c .case-image{display:block;position:relative;padding:0;border:0;border-radius:0;background:#0d1320;overflow:hidden}
+.site-c .case-image{width:100%;aspect-ratio:16/9}
+.site-c .case-play{width:fit-content;max-width:100%;margin-inline:auto;cursor:pointer;font:inherit;color:#fff}
+.site-c .case-image img{width:100%;height:100%;object-fit:contain}
 .site-c .case-play-label{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;background:#a71320;color:#fff;font-size:13px;font-weight:700;transition:background .2s}
 .site-c .case-play-label svg{width:18px;height:18px;fill:currentColor}
 .site-c .case-play:hover .case-play-label{background:#85101a}
-.site-c .case-player video{display:block;width:100%;max-height:460px;background:#0d1320;object-fit:contain}
 .site-c .case-preview .action{margin-top:16px;min-height:48px;display:inline-flex;align-items:center;gap:24px}
 .site-c .case-preview .action svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none}
 .site-c .case-list .case-media-error{font-size:13px;line-height:1.8;margin:12px 0 0;color:#92101c}
 .site-c .case-media-error a{text-decoration:underline}
-@media(max-width:740px){.site-c .case-list article:has(.case-preview){grid-template-columns:1fr;gap:22px}.site-c .case-list article>div.case-preview{padding:0}.site-c .case-preview .action{margin-top:14px}.site-c .case-player video{max-height:480px}}
+@media(max-width:740px){.site-c .case-list article:has(.case-preview){grid-template-columns:1fr;gap:22px}.site-c .case-list article>div.case-preview{padding:0}.site-c .case-preview .action{margin-top:14px}}
 
 /* Contact-row logo presentation. Reuse unchanged source marks on white. */
 .contact-with-logos .contact-resources .contact-card-head {

@@ -39,9 +39,9 @@ async function loadArticle() {
       const src=escapeText(url), name=escapeText(file.name || '附件');
       if (file.kind === 'image') return `<figure class="article-media"><img src="${src}" alt="${escapeText(item.title)}相關圖片" loading="lazy" decoding="async"></figure>`;
       if (file.kind === 'video') {
-        const hasPoster = ['material-53','material-60','material-61','material-62','material-63','material-64','material-65','material-66'].includes(item.id);
-        const poster = hasPoster ? ` poster="assets/case-previews/${item.id}.jpg"` : '';
-        return `<figure class="article-media"><div class="article-video-frame"><video controls playsinline preload="${hasPoster ? 'none' : 'metadata'}" tabindex="0" aria-label="文章影片：${escapeText(item.title)}"${poster} src="${src}"></video></div><p class="article-media-error" hidden>影片暫時無法播放，請重新整理，或<a href="${src}" target="_blank" rel="noopener noreferrer">另開影片</a>。</p></figure>`;
+        const posterUrl = caseVideoPosters.get(file.file);
+        const poster = posterUrl ? ` poster="${posterUrl}"` : '';
+        return `<figure class="article-media"><div class="article-video-frame"><video controls playsinline preload="${posterUrl ? 'none' : 'metadata'}" tabindex="0" aria-label="文章影片：${escapeText(item.title)}"${poster} src="${src}"></video></div><p class="article-media-error" hidden>影片暫時無法播放，請重新整理，或<a href="${src}" target="_blank" rel="noopener noreferrer">另開影片</a>。</p></figure>`;
       }
       const media=file.kind==='audio'?`<audio controls preload="none" src="${src}"></audio>`:'';
       return `<p>${media}<br><a href="${src}" target="_blank" rel="noopener noreferrer">開啟附件：${name} </a></p>`;
