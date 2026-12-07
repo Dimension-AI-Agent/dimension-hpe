@@ -41,6 +41,11 @@
   object-fit: contain;
   background: #0d1320;
 }
+.site-c .case-player video:not(:fullscreen),
+.site-c .case-play img {
+  max-height: min(480px, 70vh);
+  max-height: min(480px, 70svh);
+}
 .site-c .article-body .article-media-error{margin:12px 0 0;font-size:14px;line-height:1.8}
 .site-c .case-list article:has(.case-preview){grid-template-columns:1.15fr .85fr;gap:6%;align-items:center}
 .site-c .case-list article>div.case-preview{padding:0;border:0;min-width:0}
